@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Codex ZH Studio · 离线预览</title>
+  <link rel="stylesheet" href="mock.css">
+</head>
+<body>
+  <div id="root">
+    <header data-app-shell-titlebar>
+      <div class="lights"><i></i><i></i><i></i></div>
+      <strong>Codex ZH Studio</strong>
+      <button id="settings" aria-label="设置" title="打开设置">设置</button>
+      <span>离线预览</span>
+    </header>
+    <aside class="app-shell-left-panel"><div>控制中心</div></aside>
+    <main data-app-shell-main-surface="default">
+      <article data-app-shell-main-pane>
+        <div class="overline"><span></span>STUDIO &nbsp; / &nbsp; 01</div>
+        <h1>你的工作空间</h1>
+        <p>试试左侧的全局主题、背景和排版设置。<br>点击顶栏账号胶囊体验模拟切换，或点 Token 查看用量。</p>
+        <div class="sample" data-turn-key="mock">
+          <div data-markdown-text-style="assistant-message">拖动外观面板中的滑块，分别调整正文字号和代码字号。</div>
+          <pre><code>const theme = "Studio";</code></pre>
+          <table hidden><thead><tr><th>样例</th><th>区域</th></tr></thead><tbody><tr><td>Markdown</td><td>对话正文</td></tr></tbody></table>
+        </div>
+        <div class="actions">
+          <button id="details" aria-expanded="false">显示详情</button>
+          <button id="options" title="预览选项">预览选项</button>
+        </div>
+        <div class="composer" data-composer-surface-variant="default" data-composer-radius-variant="large">
+          <span>在这里预览输入框的可读性</span>
+          <div><b>＋</b><em>本地模拟窗口</em><i>↑</i></div>
+        </div>
+      </article>
+    </main>
+  </div>
+  <dialog role="dialog" data-settings-section>
+    <h2>预览设置</h2>
+    <p>这是模拟设置窗口，未连接真实 Codex。<br>在「效率」中查看用量、费用估算和快捷操作。</p>
+    <form method="dialog"><button>关闭</button></form>
+  </dialog>
+  <script src="../src/maintenance.js"></script>
+  <script src="../src/insights.js"></script>
+  <script src="../src/tools.js"></script>
+  <script src="../src/account-panel.js"></script>
+  <script src="../src/appearance.js"></script>
+  <script src="../src/gallery.js"></script>
+  <script src="../src/effects.js"></script>
+  <script src="../src/injector.js"></script>
+  <script src="mock.js"></script>
+</body>
+</html>

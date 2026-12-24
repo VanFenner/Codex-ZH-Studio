@@ -1,0 +1,213 @@
+/* Keep the native theme attribute and layout intact. All overrides vanish
+   when their data-czs-* marker is removed. */
+:root[data-czs-theme][data-czs-tone="light"] {
+  color-scheme: light !important;
+  --czs-bg: #f7f9fb;
+  --czs-raised: #fff;
+  --czs-muted: #e9eef3;
+  --czs-fg: #182432;
+  --czs-sub: #46596a;
+  --czs-edge: #c9d3dd;
+  --czs-link: #005a9d;
+}
+:root[data-czs-theme][data-czs-tone="dark"] {
+  color-scheme: dark !important;
+  --czs-bg: #101620;
+  --czs-raised: #1b2432;
+  --czs-muted: #253140;
+  --czs-fg: #eff5f8;
+  --czs-sub: #b9c8d7;
+  --czs-edge: #3e4b5c;
+  --czs-link: #85d7fe;
+}
+:root[data-czs-theme="glass"][data-czs-tone] {
+  --czs-bg: #0e1c2a;
+  --czs-raised: #182c3b;
+  --czs-muted: #243e4e;
+  --czs-edge: #486175;
+}
+:root[data-czs-theme="paper"][data-czs-tone] {
+  --czs-bg: #f5eee1; --czs-raised: #fffaf0; --czs-muted: #eee1cb; --czs-edge: #d7c5ab;
+  --czs-fg: #382e25; --czs-sub: #665442; --czs-link: #8d4727;
+}
+:root[data-czs-theme="matcha"][data-czs-tone] {
+  --czs-bg: #e6f1e7; --czs-raised: #f4fbf1; --czs-muted: #d8e8da; --czs-edge: #b4cdbb;
+  --czs-fg: #153629; --czs-sub: #445e52; --czs-link: #086b57;
+}
+:root[data-czs-theme="daylight"][data-czs-tone] {
+  --czs-bg: #ebf4ff; --czs-raised: #f8fcff; --czs-muted: #dbe9f8; --czs-edge: #b2cce4;
+  --czs-fg: #112c44; --czs-sub: #43607d;
+}
+:root[data-czs-theme="galaxy"][data-czs-tone] {
+  --czs-bg: #13142c; --czs-raised: #232447; --czs-muted: #303055; --czs-edge: #505182;
+  --czs-fg: #f3efff; --czs-sub: #c4c1e5; --czs-link: #b4c2ff;
+}
+:root[data-czs-theme="clear"][data-czs-tone] {
+  --czs-bg: #101b24; --czs-raised: #20313e; --czs-muted: #324654; --czs-fg: #ffffff;
+}
+:root[data-czs-theme="personal"][data-czs-tone] {
+  --czs-bg: var(--czs-personal-base); --czs-fg: var(--czs-personal-text);
+  --czs-raised: color-mix(in srgb, var(--czs-bg) 94%, var(--czs-fg));
+  --czs-muted: color-mix(in srgb, var(--czs-bg) 89%, var(--czs-fg));
+  --czs-edge: color-mix(in srgb, var(--czs-bg) 76%, var(--czs-fg));
+  --czs-sub: color-mix(in srgb, var(--czs-fg) 80%, var(--czs-bg));
+}
+:root[data-czs-theme],
+:root[data-czs-theme] :is(body,#root,[data-app-shell-main-surface],[data-app-shell-main-pane],
+  .app-shell-left-panel,.thread-scroll-container,[data-menu-overlay-surface],dialog,[role=dialog],[role=menu]) {
+  --app-color-background-surface: var(--czs-bg) !important;
+  --app-color-background-surface-under: var(--czs-bg) !important;
+  --app-color-background-application-menu: var(--czs-raised) !important;
+  --app-color-foreground-application-menu: var(--czs-fg) !important;
+  --app-color-background-button-secondary: var(--czs-muted) !important;
+  --app-color-background-button-secondary-hover: var(--czs-edge) !important;
+  --app-color-text-foreground: var(--czs-fg) !important;
+  --app-color-text-button-secondary: var(--czs-fg) !important;
+  --app-color-text-foreground-secondary: var(--czs-sub) !important;
+  --app-color-text-foreground-tertiary: var(--czs-sub) !important;
+  --app-color-icon-primary: var(--czs-fg) !important;
+  --app-color-border: var(--czs-edge) !important;
+  --app-color-border-light: var(--czs-edge) !important;
+  --app-color-border-heavy: var(--czs-edge) !important;
+  --color-token-foreground: var(--czs-fg) !important;
+  --color-token-text-primary: var(--czs-fg) !important;
+  --color-token-text-secondary: var(--czs-sub) !important;
+  --color-token-text-tertiary: var(--czs-sub) !important;
+  --color-token-text-link-foreground: var(--czs-link) !important;
+  --color-token-side-bar-background: var(--czs-muted) !important;
+  --color-token-main-surface-primary: var(--czs-bg) !important;
+  --color-token-bg-primary: var(--czs-bg) !important;
+  --color-token-bg-secondary: var(--czs-raised) !important;
+  --color-token-bg-tertiary: var(--czs-muted) !important;
+  --color-token-border: var(--czs-edge) !important;
+  --color-token-border-default: var(--czs-edge) !important;
+  --color-token-border-light: var(--czs-edge) !important;
+  --color-token-input-border: var(--czs-edge) !important;
+  --color-text-primary: var(--czs-fg) !important;
+  --color-text-prose: var(--czs-fg) !important;
+  --color-text-secondary: var(--czs-sub) !important;
+  --color-text-tertiary: var(--czs-sub) !important;
+  --color-border-subtle: var(--czs-edge) !important;
+  --color-background-composer-primary: var(--czs-raised) !important;
+  --chat-background-color: var(--czs-bg) !important;
+  color: var(--czs-fg) !important;
+}
+:root[data-czs-theme] { background-color: var(--czs-bg) !important; }
+:root[data-czs-theme]:not([data-czs-wall]),
+:root[data-czs-theme]:not([data-czs-wall]) :is(body,body > .macos-window-backdrop,#root),
+:root[data-czs-theme]:not([data-czs-wall]) #root :is(.macos-window-backdrop,[data-app-shell-frame],
+  [data-app-shell-page-surface],[data-app-shell-surface-backing],[data-app-shell-main-surface],
+  [data-app-shell-main-pane],[data-app-shell-titlebar],.thread-scroll-container) {
+  background-image: none !important;
+  background-color: var(--czs-bg) !important;
+}
+:root[data-czs-theme]:not([data-czs-wall]) #root .app-shell-left-panel {
+  background-image: none !important;
+  background-color: var(--czs-raised) !important;
+}
+:root[data-czs-theme] :is(dialog,[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[data-menu-overlay-surface],
+  [data-composer-surface-variant][data-composer-radius-variant],[data-suggestion-card],[data-dot-request-card]) {
+  background-color: var(--czs-raised) !important;
+  color: var(--czs-fg) !important;
+  border-color: var(--czs-edge) !important;
+}
+:root[data-czs-theme] #root [data-user-message-bubble] {
+  color: var(--czs-fg) !important;
+  background-color: var(--czs-muted) !important;
+}
+:root[data-czs-theme] #root :is(.thread-scroll-container,[data-turn-key]) :is(pre, table, th, td, code):not(.monaco-editor *, .xterm *) {
+  background-color: var(--czs-raised);
+  color: var(--czs-fg);
+  border-color: var(--czs-edge);
+}
+:root[data-czs-theme] #root :is(.thread-scroll-container,[data-turn-key]) th {
+  background-color: var(--czs-muted);
+}
+
+/* Scope reading width and typography to the conversation and its composer. */
+:root[data-czs-width] #root :is([data-app-shell-main-surface], [data-app-shell-main-pane],
+  .thread-scroll-container, [data-turn-key], [data-codex-composer-root], [class*="--thread-content-max-width"]) {
+  --thread-content-responsive-max-width: min(100%,var(--czs-width)) !important;
+  --thread-content-max-width: min(100%,var(--czs-width)) !important;
+  --chat-max-width: min(100%,var(--czs-width)) !important;
+}
+:root[data-czs-size] #root :is(.thread-scroll-container, [data-turn-key], [data-markdown-text-style],
+  [data-user-message-bubble], [data-composer-surface-variant]) {
+  --codex-chat-font-size: var(--czs-size) !important;
+  --markdown-font-size: var(--czs-size) !important;
+  --markdown-line-height: calc(var(--czs-size) * 1.6) !important;
+}
+:root[data-czs-size] #root :is([data-user-message-bubble], [data-markdown-text-style="assistant-message"],
+  .thread-scroll-container .markdown, .thread-scroll-container .text-size-chat):not(.monaco-editor *, .xterm *) {
+  font-size: var(--czs-size) !important;
+  line-height: 1.6 !important;
+}
+:root[data-czs-code] #root :is(.thread-scroll-container, [data-turn-key]) :is(pre,code):not(.monaco-editor *, .xterm *) {
+  --codex-chat-code-font-size: var(--czs-code) !important;
+  font-size: var(--czs-code) !important;
+  line-height: 1.55 !important;
+}
+/* The macOS backdrop can be a sibling of #root. The full-window frame
+   draws a gradient over its base color, independently of the main pane. */
+:root[data-czs-wall] {
+  background-color: var(--czs-bg, var(--app-color-background-surface, Canvas)) !important;
+}
+/* The native right-hand backing paints its own opaque pseudo-element.
+   Clear only its paint, retaining native clipping, borders and hit testing. */
+:root:is([data-czs-wall],[data-czs-theme]) #root [data-app-shell-surface-backing]::before,
+:root:is([data-czs-wall],[data-czs-theme]) #root [data-app-shell-surface-backing]::after {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+:root[data-czs-wall] body,
+:root[data-czs-wall] body > .macos-window-backdrop,
+:root[data-czs-wall] #root,
+:root[data-czs-wall] #root .macos-window-backdrop,
+:root[data-czs-wall] #root [data-app-shell-frame],
+:root[data-czs-wall] #root [data-app-shell-page-surface],
+:root[data-czs-wall] #root [data-app-shell-surface-backing],
+:root[data-czs-wall] #root main[data-app-shell-main-surface],
+:root[data-czs-wall] #root [data-app-shell-main-pane],
+:root[data-czs-wall] #root header[data-app-shell-titlebar] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+:root[data-czs-wall] #root aside.app-shell-left-panel {
+  background-color: color-mix(in srgb, var(--app-color-background-surface, Canvas) var(--czs-side-mask,52%), transparent) !important;
+}
+:root[data-czs-wall] #root .thread-scroll-container {
+  background-color: color-mix(in srgb, var(--app-color-background-surface, Canvas) var(--czs-chat-mask,28%), transparent) !important;
+}
+:root[data-czs-wall] #root header[data-app-shell-titlebar] {
+  background-color: color-mix(in srgb, var(--app-color-background-surface, Canvas) var(--czs-top-mask,48%), transparent) !important;
+}
+:root[data-czs-theme][data-czs-glass] :is(dialog,[role=dialog],[role=alertdialog],[role=menu],[role=listbox],
+  [data-menu-overlay-surface],[data-suggestion-card],[data-dot-request-card]) {
+  background-image: none !important;
+  background-color: color-mix(in srgb, var(--czs-raised) 88%, transparent) !important;
+  backdrop-filter: blur(var(--czs-glass-blur,16px));
+}
+:root[data-czs-glass] #root aside.app-shell-left-panel {
+  backdrop-filter: blur(var(--czs-glass-blur,16px)) saturate(125%);
+}
+:root[data-czs-glass] #root [data-composer-surface-variant][data-composer-radius-variant] {
+  backdrop-filter: blur(var(--czs-glass-blur,16px));
+}
+:root:is([data-czs-glass],[data-czs-wall]) #root [data-composer-surface-variant][data-composer-radius-variant] {
+  background-color: var(--czs-input-bg) !important;
+}
+:root[data-czs-wall] #root [data-user-message-bubble] {
+  background-color: color-mix(in srgb, var(--czs-muted,var(--app-color-background-surface,Canvas)) var(--czs-bubble-mask), transparent) !important;
+}
+:root[data-czs-wall] #root :is([data-turn-key],.thread-scroll-container) pre:not(.monaco-editor *, .xterm *) {
+  background-color: color-mix(in srgb, var(--czs-raised,var(--app-color-background-surface,Canvas)) var(--czs-code-mask), transparent) !important;
+}
+:root[data-czs-wall] #root :is([data-turn-key],.thread-scroll-container) pre code:not(.monaco-editor *, .xterm *) {
+  background-color: transparent !important;
+}
+:root[data-czs-shadow] #root :is([data-markdown-text-style],[data-user-message-bubble],.thread-scroll-container .markdown) {
+  text-shadow: var(--czs-shadow);
+}
+@media print {
+  #codex-zh-studio { display: none !important; }
+}
